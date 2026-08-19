@@ -1,1 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+	<meta name="theme-color" content="#161c27">
+	<title>Memory Management Simulator</title>
+	<link rel="manifest" href="manifest.json">
+	<link rel="icon" type="image/svg+xml" href="icon.svg">
+	<link rel="apple-touch-icon" href="icon-192.png">
+	<link href='https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Open+Sans:400,600,700&display=swap' rel='stylesheet' type='text/css'>
+	<link href='style.css' rel='stylesheet' type='text/css'>
+</head>
+<body>
+<div id="mainContainer">
 
+	<div id="title">
+		<h1>Memory Management</h1><h3>An Online Simulation</h3>
+
+		<div id="statsStrip">
+			<div class="statPill"><span>Total</span><b id="statTotal">0K</b></div>
+			<div class="statPill"><span>Used</span><b id="statUsed">0K</b></div>
+			<div class="statPill"><span>Free</span><b id="statFree">0K</b></div>
+			<div class="statPill" id="fragPill"><span>Fragmentation</span><b id="statFrag">0%</b></div>
+			<button id="resetBtn" title="Reset simulation">⟳ Reset</button>
+		</div>
+	</div>
+
+	<div id="rightContainer">
+		<div id="memoryContainer">
+			<div id="memory"></div>
+		</div>
+	</div>
+
+	<div id="leftContainer">
+		<h2>Add Process</h2>
+		<form id="processForm">
+			<input type="text" name="processSize" placeholder="Process size" autocomplete="off" />
+			<input type="text" name="processTime" placeholder="Process time" autocomplete="off" />
+			<button type="submit" style="display:none;"></button>
+		</form>
+	  <select id="algorithm">
+        <option value="first">First Fit</option>
+        <option value="best" selected>Best Fit</option>
+        <option value="worst">Worst Fit</option>
+        <option value="next">Next Fit</option>
+       </select>
+		<br><br>
+		<h2>Process Queue</h2>
+		<table id="processTable">
+			<tr><th>Process ID</th><th>Size (K)</th><th>Time Left</th><th>Status</th><th></th></tr>
+		</table>
+		<br>
+		<br>
+		<div id="logBoxContainer">
+			<div id="logBox">DEBUG LOG<br></div>
+		</div>
+	</div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
